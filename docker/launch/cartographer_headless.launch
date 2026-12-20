@@ -1,0 +1,21 @@
+<launch>
+  <!-- Headless LiDARTag on a Google Cartographer Deutsches Museum bag (false-positive test).
+       Uses the authors' cartographer.launch, then overrides output path,
+       logging, thread count and (optionally) the laser topic. -->
+  <arg name="outputs_path" default="$(optenv LIDARTAG_OUT .)"/>
+  <arg name="num_threads" default="3"/>
+  <arg name="topic" default="/horizontal_laser_3d"/>
+  <include file="$(find lidartag)/launch/cartographer.launch"/>
+  <group ns="LiDARTag">
+    <param name="outputs_path" type="string" value="$(arg outputs_path)/"/>
+    <param name="pointcloud_topic" type="string" value="$(arg topic)"/>
+    <param name="debug_time" type="bool" value="true"/>
+    <param name="num_threads" type="int" value="$(arg num_threads)"/>
+    <!-- Missing from the upstream cartographer.launch but required by the
+         node (otherwise it silently falls back to its hard-coded 32-beam
+         defaults and subscribes to /velodyne_points). Values from
+         LiDARTag_master.launch. -->
+    <param name="coa_tunable" type="double" value="0.75"/>
+    <param name="tagsize_tunable" type="double" value="1.5"/>
+  </group>
+</launch>
