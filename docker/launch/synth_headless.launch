@@ -1,0 +1,17 @@
+<launch>
+  <!-- Headless LiDARTag on a synthetic VLP-32C scene (no RViz).
+       Uses the authors' LiDARTag_threetags.launch, then overrides output path,
+       logging and thread count. -->
+  <arg name="outputs_path" default="$(optenv LIDARTAG_OUT .)"/>
+  <arg name="num_threads" default="3"/>
+  <include file="$(find lidartag)/launch/LiDARTag_threetags.launch"/>
+  <group ns="LiDARTag">
+    <param name="outputs_path" type="string" value="$(arg outputs_path)/"/>
+    <param name="log_data" type="bool" value="true"/>
+    <param name="debug_time" type="bool" value="true"/>
+    <param name="num_threads" type="int" value="$(arg num_threads)"/>
+  </group>
+  <node pkg="lidartag" type="synth_tag_eval.py" name="synth_tag_eval" output="screen" required="true">
+    <param name="library_path" value="$(find lidartag)/lib/"/>
+  </node>
+</launch>
